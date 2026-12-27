@@ -31,11 +31,7 @@ const INNEHALL = {
      omslag:       valfri stillbild för en film                  */
   portfolio: [
     { fil: "media/hawaii-turntable.mp4", omslag: "media/hawaii-turntable.jpg", titel: "Diorama - Tropical island", beskrivning: "Turntable of a tropical island diorama inside a box frame, with palm trees, colourful birds, a crab and starfish in warm evening light.", program: "Blender" },
-    { fil: "media/exempel-1.jpg", titel: "Example image 1", beskrivning: "Replace with your own image." },
-    { fil: "media/exempel-2.jpg", titel: "Example image 2", beskrivning: "Replace with your own image." },
-    { fil: "media/exempel-film.mp4", titel: "Example film", beskrivning: "Replace with your own film." },
-    { fil: "media/exempel-3.jpg", titel: "Example image 3", beskrivning: "Replace with your own image." },
-    { fil: "media/exempel-4.jpg", titel: "Example image 4", beskrivning: "Replace with your own image." },
+    // { fil: "media/min-bild.jpg", titel: "My image", beskrivning: "Short description.", program: "Blender" },
     // { fil: "https://youtu.be/VIDEO-ID", titel: "My showreel", program: "Blender" },
   ],
 
