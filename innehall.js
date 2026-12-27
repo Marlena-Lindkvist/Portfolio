@@ -30,7 +30,7 @@ const INNEHALL = {
      program:      valfri, till exempel "Blender"
      omslag:       valfri stillbild för en film                  */
   portfolio: [
-    { fil: "media/hawaii-turntable.mp4", omslag: "media/hawaii-turntable.jpg", titel: "Hawaii", beskrivning: "Turntable of a tropical island diorama inside a box frame, with palm trees, colourful birds, a crab and starfish in warm evening light." },
+    { fil: "media/hawaii-turntable.mp4", omslag: "media/hawaii-turntable.jpg", titel: "Diorama - Tropical island", beskrivning: "Turntable of a tropical island diorama inside a box frame, with palm trees, colourful birds, a crab and starfish in warm evening light.", program: "Blender" },
     { fil: "media/exempel-1.jpg", titel: "Example image 1", beskrivning: "Replace with your own image." },
     { fil: "media/exempel-2.jpg", titel: "Example image 2", beskrivning: "Replace with your own image." },
     { fil: "media/exempel-film.mp4", titel: "Example film", beskrivning: "Replace with your own film." },
