@@ -212,17 +212,17 @@ function kort(v, oppna) {
   const b = el("button", { class: "verk", onclick: oppna, "aria-label": (m.typ === "film" ? "Play film: " : "View image: ") + v.titel });
   const form = (w, h) => { if (w && h) b.style.setProperty("--r", Math.min(2.6, Math.max(.55, w / h)).toFixed(3)); };
   const saknas = () => ruta.replaceChildren(el("span", { class: "saknas", text: "Can't find " + (v.omslag || v.fil) + ". Check the spelling, including upper and lower case." }));
-  const omslag = v.omslag || (m.typ === "bild" ? v.fil : m.bild);
+  const omslag = m.typ === "bild" || m.inbaddad ? v.omslag || m.bild || v.fil : null;
   if (m.inbaddad) form(16, 9);
   if (omslag) {
     const img = el("img", { alt: "", decoding: "async" });
     img.onload = () => { if (!m.inbaddad) form(img.naturalWidth, img.naturalHeight); };
     img.onerror = saknas; img.src = omslag; ruta.append(img);
   } else if (!m.inbaddad) {
-    const f = el("video", { muted: true, loop: true, playsinline: true, preload: "metadata" });
+    const f = el("video", { muted: true, loop: true, playsinline: true, preload: "metadata", poster: v.omslag });
     f.muted = true;
     f.onloadedmetadata = () => form(f.videoWidth, f.videoHeight);
-    f.onerror = saknas; f.src = v.fil + "#t=0.1"; ruta.append(f);
+    f.onerror = saknas; f.src = v.fil + (v.omslag ? "" : "#t=0.1"); ruta.append(f);
     const spela = () => { if (!lugn.matches) f.play().catch(() => {}); };
     b.addEventListener("pointerenter", spela); b.addEventListener("focus", spela);
     b.addEventListener("pointerleave", () => f.pause()); b.addEventListener("blur", () => f.pause());
