@@ -422,7 +422,7 @@ function form3d(canvas, val, pass) {
   const knappar = ["Wireframe", "Clay", "Normals", "Final"].map((namn, i) => el("button", { text: namn, title: namn, "aria-pressed": "false",
     onclick: () => { vald = vald === i ? -1 : i; knappar.forEach((b, j) => b.setAttribute("aria-pressed", j === vald)); vak(); } }));
   val.append(...knappar);
-  const mal = () => { const min = Math.min(.22, Math.max(.09, 78 / canvas.clientWidth)); return bredd.map((_, i) => vald < 0 ? .25 : i === vald ? 1 - 3*min : min); };
+  const mal = () => { const min = Math.min(.24, Math.max(.09, 90 / canvas.clientWidth)); return bredd.map((_, i) => vald < 0 ? .25 : i === vald ? 1 - 3*min : min); };
   function bild(tid) {
     id = 0;
     const dt = Math.min(.05, (tid - sist) / 1000 || 0); sist = tid;
