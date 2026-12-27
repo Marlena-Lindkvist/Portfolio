@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Portfolio för en 3D-grafiker: bilder, filmer, tester och färdigheter.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 9v14l-12 7L4 23V9z' fill='%238f8fff'/%3E%3Cpath d='M16 16v14L4 23V9z' fill='%23e58ad0'/%3E%3Cpath d='M16 16 28 9v14l-12 7z' fill='%2374d6c4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Ändra färgerna här, så ändras hela sidan */
+:root {
+  --bakgrund: #262626;
+  --djup: #1a1a1a;
+  --yta: #343434;
+  --linje: #4a4a4a;
+  --text: #f1f0f4;
+  --dov: #b5b3bd;
+  --accent: #a3a3ff;
+  --kant: clamp(1rem, 4vw, 3.5rem);
+}
+* { box-sizing: border-box; }
+html { background: var(--bakgrund); scrollbar-color: var(--linje) var(--bakgrund); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  color: var(--text); font: 400 1.0625rem/1.55 "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+main { flex: 1; }
+main:focus { outline: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, p, figure, ul { margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+[hidden] { display: none !important; }
+.dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Meny */
+.topp {
+  position: sticky; top: 0; z-index: 5; background: var(--bakgrund);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+  gap: 0 1.75rem; padding: .5rem var(--kant);
+}
+.topp .namn { margin-right: auto; font-weight: 600; text-decoration: none; padding: .5rem 0; }
+.topp nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.topp nav a { padding: .6rem 0; text-decoration: none; color: var(--dov); border-bottom: 2px solid transparent; }
+.topp nav a:hover { color: var(--text); }
+.topp nav a[aria-current] { color: var(--text); border-color: var(--accent); }
+
+/* Startsidans topp */
+.intro { padding: clamp(1rem, 3vh, 2.25rem) var(--kant) 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem 4rem; align-items: end; justify-content: space-between; }
+.intro h1 { font-size: clamp(2.75rem, 8.5vw, 7rem); font-weight: 700; line-height: .95; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.intro p { max-width: 34ch; color: var(--dov); font-size: 1.125rem; padding-bottom: .4rem; }
+.pass { background: var(--djup); }
+.pass canvas { display: block; width: 100%; height: clamp(210px, 40vh, 440px); cursor: grab; touch-action: pan-y; }
+.pass canvas:active { cursor: grabbing; }
+.passval { display: flex; border-top: 1px solid var(--linje); }
+.passval button { flex: none; min-width: 0; text-align: left; padding: .65rem .5rem .65rem .75rem; border-left: 1px solid var(--linje); color: var(--dov); white-space: nowrap; overflow: hidden; }
+.passval button:first-child { border-left: 0; padding-left: var(--kant); }
+.passval button:hover, .passval button[aria-pressed=true] { color: var(--text); }
+.passval button[aria-pressed=true] { box-shadow: inset 0 2px var(--accent); }
+.passval button:focus-visible { outline-offset: -3px; }
+
+/* Galleri */
+.galleri { padding: 2.25rem var(--kant) 5rem; }
+.filter { display: flex; gap: 1.5rem; margin-bottom: 1.25rem; }
+.filter button { padding: .4rem 0; color: var(--dov); border-bottom: 2px solid transparent; }
+.filter button:hover { color: var(--text); }
+.filter button[aria-pressed=true] { color: var(--text); border-color: var(--accent); }
+.rader { display: flex; flex-wrap: wrap; gap: 1.75rem 1rem; }
+.rader::after { content: ""; flex: 1000 1 0; }
+.verk { --r: 1.5; flex: var(--r) 1 calc(var(--r) * 270px); max-width: calc(var(--r) * 480px); min-width: 0; padding: 0; text-align: left; }
+.verk .ruta { display: block; position: relative; aspect-ratio: var(--r); background: var(--djup); overflow: hidden; }
+.verk img, .verk video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.verk:hover .ruta, .verk:focus-visible .ruta { outline: 2px solid var(--accent); outline-offset: 3px; }
+.verk:focus-visible { outline: none; }
+.spela { position: absolute; left: .75rem; bottom: .75rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.spela::before { content: ""; border-left: 12px solid var(--djup); border-block: 7px solid transparent; margin-left: 3px; }
+.verk .titel { display: block; margin-top: .6rem; font-weight: 500; }
+.saknas { position: absolute; inset: 0; display: grid; align-content: center; padding: 1rem; color: var(--dov); overflow-wrap: anywhere; }
+.tomt { color: var(--dov); max-width: 55ch; padding: 1rem 0; }
+
+/* Visning av ett verk */
+dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--djup); color: var(--text); }
+dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.scen { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+.scen > * { max-width: 100%; max-height: 100%; min-height: 0; }
+.scen iframe { width: min(100%, 145vh); aspect-ratio: 16/9; border: 0; }
+.info { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding: 1rem var(--kant) 1.25rem; }
+.info h2 { font-size: 1.375rem; }
+.info p { color: var(--dov); max-width: 70ch; margin-top: .3rem; }
+.knappar { display: flex; flex-wrap: wrap; gap: .5rem; }
+.knapp { display: inline-block; padding: .5rem 1rem; background: var(--yta); border-radius: 4px; text-decoration: none; cursor: pointer; }
+.knapp:hover { background: var(--linje); }
+
+/* Undersidor */
+.sida { padding: clamp(1.5rem, 5vh, 3.5rem) var(--kant) 5rem; }
+.sida > h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -.04em; }
+.ingress { color: var(--dov); max-width: 60ch; margin-top: .9rem; font-size: 1.125rem; }
+
+.testyta { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: 2rem; margin-top: 2.25rem; }
+.testlista { list-style: none; }
+.testlista a { display: block; padding: .7rem 0 .7rem 1rem; border-left: 2px solid var(--linje); text-decoration: none; color: var(--dov); }
+.testlista a:hover { color: var(--text); }
+.testlista a[aria-current] { color: var(--text); border-color: var(--accent); }
+.provkor { margin-top: 1.75rem; color: var(--dov); font-size: .9375rem; }
+.provkor .knapp { color: var(--text); margin-bottom: .6rem; font-size: 1.0625rem; }
+.provkor input:focus-visible + .knapp { outline: 2px solid var(--accent); outline-offset: 3px; }
+.testrad { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: end; margin-bottom: 1rem; }
+.testrad h2 { font-size: 1.5rem; }
+.testrad p { color: var(--dov); margin-top: .3rem; max-width: 60ch; }
+.testram { display: block; width: 100%; height: max(420px, 66vh); border: 0; background: #fff; }
+
+.grupp { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr); gap: 1rem 2rem; padding: 2rem 0; border-top: 1px solid var(--linje); }
+.grupper { margin-top: 2.5rem; }
+.grupp h2 { font-size: 1.25rem; color: var(--dov); font-weight: 500; letter-spacing: 0; padding-top: .5rem; }
+.grupp ul { list-style: none; display: grid; gap: 1.1rem; }
+.grupp h3 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-weight: 600; }
+.grupp li p { color: var(--dov); max-width: 60ch; margin-top: .25rem; }
+
+.fritext { max-width: 68ch; margin-top: 1.5rem; }
+.fritext > * + * { margin-top: 1rem; }
+.fritext img, .fritext video { max-width: 100%; height: auto; }
+.fritext ul { padding-left: 1.25rem; }
+.fritext a { color: var(--accent); }
+
+footer { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; padding: 1.5rem var(--kant); border-top: 1px solid var(--linje); color: var(--dov); }
+footer a:hover { color: var(--text); }
+footer span { margin-right: auto; }
+
+@media (max-width: 760px) {
+  .testyta, .grupp { grid-template-columns: minmax(0, 1fr); }
+  .pass canvas { height: 230px; }
+  .topp nav, .topp { column-gap: 1.25rem; }
+  .verk { flex-basis: min(100%, calc(var(--r) * 210px)); }
+  .passval button { font-size: .875rem; padding-left: .5rem; padding-right: .25rem; }
+}
+</style>
+</head>
+<body>
+<header class="topp">
+  <a class="namn" href="#/portfolio"></a>
+  <nav aria-label="Huvudmeny"></nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer hidden></footer>
+
+<dialog aria-labelledby="verktitel">
+  <div class="scen"></div>
+  <div class="info">
+    <div><h2 id="verktitel"></h2><p></p></div>
+    <div class="knappar">
+      <button class="knapp" data-steg="-1">Föregående</button>
+      <button class="knapp" data-steg="1">Nästa</button>
+      <button class="knapp" data-stang autofocus>Stäng</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Fångar skrivfel i innehall.js så att sidan kan berätta var felet finns
+  var INNEHALLSFEL = null;
+  window.addEventListener("error", function (e) {
+    if (e.filename && e.filename.indexOf("innehall.js") > -1) INNEHALLSFEL = "Rad " + e.lineno + ": " + e.message;
+  });
+</script>
+<!-- ALLT DITT INNEHÅLL FINNS I DEN HÄR FILEN: -->
+<script src="innehall.js"></script>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, rot = document) => rot.querySelector(s);
+function el(tagg, egenskaper = {}, ...barn) {
+  const n = document.createElement(tagg);
+  for (const [k, v] of Object.entries(egenskaper)) {
+    if (v == null || v === false) continue;
+    if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...barn.filter(Boolean));
+  return n;
+}
+const main = $("#main");
+const lugn = matchMedia("(prefers-reduced-motion: reduce)");
+
+if (typeof INNEHALL === "undefined") {
+  main.append(el("div", { class: "sida" },
+    el("h1", { text: "Innehållet kan inte läsas" }),
+    el("p", { class: "ingress", text: "Kontrollera att innehall.js ligger bredvid index.html. Ofta är det ett kommatecken eller citattecken som saknas." }),
+    INNEHALLSFEL && el("p", { class: "ingress", text: INNEHALLSFEL + " (felet kan också finnas på raden ovanför)" })));
+  return;
+}
+const I = INNEHALL;
+const verk = I.portfolio || [], tester = I.tester || [], skills = I.skills || [], extra = I.sidor || [];
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* ---------- Bilder och filmer ---------- */
+function media(fil) {
+  let m = fil.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+  if (m) return { typ: "film", inbaddad: "https://www.youtube-nocookie.com/embed/" + m[1], bild: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
+  m = fil.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (m) return { typ: "film", inbaddad: "https://player.vimeo.com/video/" + m[1] };
+  return { typ: /\.(mp4|webm|mov|m4v|ogv)$/i.test(fil) ? "film" : "bild" };
+}
+function kort(v, oppna) {
+  const m = media(v.fil), ruta = el("span", { class: "ruta" });
+  const b = el("button", { class: "verk", onclick: oppna, "aria-label": (m.typ === "film" ? "Spela filmen " : "Visa bilden ") + v.titel });
+  const form = (w, h) => { if (w && h) b.style.setProperty("--r", Math.min(2.6, Math.max(.55, w / h)).toFixed(3)); };
+  const saknas = () => ruta.replaceChildren(el("span", { class: "saknas", text: "Hittar inte " + (v.omslag || v.fil) + ". Kontrollera stavningen, även stora och små bokstäver." }));
+  const omslag = v.omslag || (m.typ === "bild" ? v.fil : m.bild);
+  if (m.inbaddad) form(16, 9);
+  if (omslag) {
+    const img = el("img", { alt: "", decoding: "async" });
+    img.onload = () => { if (!m.inbaddad) form(img.naturalWidth, img.naturalHeight); };
+    img.onerror = saknas; img.src = omslag; ruta.append(img);
+  } else if (!m.inbaddad) {
+    const f = el("video", { muted: true, loop: true, playsinline: true, preload: "metadata" });
+    f.muted = true;
+    f.onloadedmetadata = () => form(f.videoWidth, f.videoHeight);
+    f.onerror = saknas; f.src = v.fil + "#t=0.1"; ruta.append(f);
+    const spela = () => { if (!lugn.matches) f.play().catch(() => {}); };
+    b.addEventListener("pointerenter", spela); b.addEventListener("focus", spela);
+    b.addEventListener("pointerleave", () => f.pause()); b.addEventListener("blur", () => f.pause());
+  }
+  if (m.typ === "film") ruta.append(el("span", { class: "spela" }));
+  b.append(ruta, el("span", { class: "titel", text: v.titel }));
+  return b;
+}
+
+const dlg = $("dialog"), scen = $(".scen", dlg);
+let lista = [], nu = 0;
+function visa(i) {
+  nu = (i + lista.length) % lista.length;
+  const v = lista[nu], m = media(v.fil);
+  scen.replaceChildren(
+    m.inbaddad ? el("iframe", { src: m.inbaddad, title: v.titel, allow: "fullscreen; picture-in-picture", allowfullscreen: true })
+    : m.typ === "film" ? el("video", { src: v.fil, controls: true, autoplay: true, loop: true, playsinline: true })
+    : el("img", { src: v.fil, alt: v.beskrivning || v.titel }));
+  $("h2", dlg).textContent = v.titel;
+  $(".info p", dlg).textContent = [v.beskrivning, v.program && "Gjord i " + v.program + "."].filter(Boolean).join(" ");
+  if (!dlg.open) dlg.showModal();
+}
+dlg.addEventListener("click", e => {
+  if (e.target.dataset.steg) visa(nu + +e.target.dataset.steg);
+  else if ("stang" in e.target.dataset || e.target === scen) dlg.close();
+});
+dlg.addEventListener("keydown", e => {
+  if (e.target.tagName === "VIDEO") return;
+  if (e.key === "ArrowRight") visa(nu + 1);
+  if (e.key === "ArrowLeft") visa(nu - 1);
+});
+dlg.addEventListener("close", () => scen.replaceChildren());
+
+/* ---------- Sidorna ---------- */
+let stada = () => {};
+
+function sidaPortfolio() {
+  const canvas = el("canvas", { role: "img", "aria-label": "Roterande 3D-form som visas som trådnät, lera, normaler och färdig rendering" });
+  const val = el("div", { class: "passval", role: "group", "aria-label": "Visa formen som" });
+  const pass = el("div", { class: "pass" }, canvas, val);
+  const rader = el("div", { class: "rader" });
+  const harFilm = verk.some(v => media(v.fil).typ === "film"), harBild = verk.some(v => media(v.fil).typ === "bild");
+  const filter = el("div", { class: "filter", role: "group", "aria-label": "Filtrera galleriet" });
+  const fyll = typ => {
+    const urval = verk.filter(v => !typ || media(v.fil).typ === typ);
+    rader.replaceChildren(...urval.map((v, i) => kort(v, () => { lista = urval; visa(i); })));
+    for (const b of filter.children) b.setAttribute("aria-pressed", b.dataset.typ === typ);
+  };
+  for (const [namn, typ] of [["Allt", ""], ["Bilder", "bild"], ["Filmer", "film"]])
+    filter.append(el("button", { text: namn, "data-typ": typ, onclick: () => fyll(typ) }));
+  main.append(
+    el("div", { class: "intro" }, el("h1", { text: I.namn }), el("p", { text: I.presentation })),
+    pass,
+    el("section", { class: "galleri", "aria-label": "Galleri" }, harFilm && harBild && filter, rader,
+      !verk.length && el("p", { class: "tomt", text: "Galleriet är tomt. Lägg en bild i mappen media och skriv in den under portfolio i innehall.js." })));
+  fyll("");
+  stada = form3d(canvas, val, pass);
+}
+
+function sidaTester(vald) {
+  const t = tester.find(t => slug(t.titel) === vald) || tester[0];
+  const ram = el("iframe", { class: "testram", allow: "fullscreen; gamepad; autoplay", allowfullscreen: true, title: t ? t.titel : "Test" });
+  const rubrik = el("h2", { text: t ? t.titel : "" }), text = el("p", { text: t ? t.beskrivning || "" : "" });
+  const flik = el("a", { class: "knapp", target: "_blank", rel: "noopener", text: "Öppna i ny flik" });
+  let starta = () => {};
+  const yta = el("div", { hidden: !t },
+    el("div", { class: "testrad" }, el("div", {}, rubrik, text),
+      el("div", { class: "knappar" },
+        el("button", { class: "knapp", text: "Starta om", onclick: () => starta() }),
+        ram.requestFullscreen && el("button", { class: "knapp", text: "Helskärm", onclick: () => ram.requestFullscreen() }),
+        flik)), ram);
+  if (t) { flik.href = t.fil; starta = () => { ram.src = t.fil; }; starta(); }
+  const lankar = el("ul", { class: "testlista" }, ...tester.map(x =>
+    el("li", {}, el("a", { href: "#/tester/" + slug(x.titel), text: x.titel, "aria-current": x === t && "true" }))));
+  const valj = el("input", { type: "file", id: "provfil", class: "dold", accept: ".html,.htm" });
+  valj.addEventListener("change", async () => {
+    const f = valj.files[0]; if (!f) return;
+    const kod = await f.text();
+    rubrik.textContent = f.name; text.textContent = "Körs bara i din webbläsare just nu.";
+    flik.hidden = true; yta.hidden = false;
+    ram.setAttribute("sandbox", "allow-scripts allow-pointer-lock allow-modals");
+    ram.removeAttribute("src");
+    starta = () => { ram.srcdoc = kod; }; starta();
+    for (const a of lankar.querySelectorAll("a")) {
+      a.removeAttribute("aria-current");
+      a.onclick = () => { if (location.hash === a.hash || !location.hash.split("/")[2]) setTimeout(rita); };
+    }
+    valj.value = "";
+  });
+  main.append(el("div", { class: "sida" }, el("h1", { text: "Tester" }),
+    I.testerText && el("p", { class: "ingress", text: I.testerText }),
+    el("div", { class: "testyta" },
+      el("div", {}, tester.length ? lankar : el("p", { class: "tomt", text: "Inga tester än. Lägg testet i mappen tester och skriv in det under tester i innehall.js." }),
+        el("div", { class: "provkor" }, valj, el("label", { for: "provfil", class: "knapp", text: "Provkör en HTML-fil" }),
+          el("p", { text: "Kör en fil från datorn utan att publicera den." }))),
+      yta)));
+}
+
+function sidaSkills() {
+  main.append(el("div", { class: "sida" }, el("h1", { text: "Skills" }),
+    I.skillsText && el("p", { class: "ingress", text: I.skillsText }),
+    el("div", { class: "grupper" }, ...skills.map(g => el("section", { class: "grupp" }, el("h2", { text: g.grupp }),
+      el("ul", {}, ...g.lista.map(s => el("li", {}, el("h3", { text: s.namn }), s.text && el("p", { text: s.text })))))))));
+}
+
+function sidaExtra(s) {
+  const t = el("div", { class: "fritext" }); t.innerHTML = s.html || "";
+  main.append(el("div", { class: "sida" }, el("h1", { text: s.titel }), t));
+}
+
+/* ---------- Meny och navigering ---------- */
+const sidor = [["portfolio", "Portfolio", sidaPortfolio], ["tester", "Tester", sidaTester], ["skills", "Skills", sidaSkills],
+  ...extra.map(s => [slug(s.titel), s.titel, () => sidaExtra(s)])];
+const nav = $(".topp nav");
+nav.append(...sidor.map(([id, namn]) => el("a", { href: "#/" + id, text: namn, "data-id": id })));
+$(".topp .namn").textContent = I.namn;
+let forsta = true;
+function rita() {
+  const [, id, del] = location.hash.split("/");
+  const s = sidor.find(x => x[0] === id) || sidor[0];
+  stada(); stada = () => {};
+  if (dlg.open) dlg.close();
+  main.replaceChildren(); s[2](del);
+  for (const a of nav.children) a.dataset.id === s[0] ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  document.title = s === sidor[0] ? I.namn + ", " + I.yrke : s[1] + " – " + I.namn;
+  if (!forsta) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
+  forsta = false;
+}
+const fot = $("footer"), lankar = I.lankar || [];
+if (I.epost || lankar.length) {
+  fot.hidden = false;
+  fot.append(el("span", { text: I.namn + ", " + I.yrke }), I.epost && el("a", { href: "mailto:" + I.epost, text: I.epost }) || "",
+    ...lankar.map(l => el("a", { href: l.url, text: l.namn, target: "_blank", rel: "noopener" })));
+}
+
+/* ---------- 3D-formen på startsidan (ren WebGL, inga bibliotek) ---------- */
+function form3d(canvas, val, pass) {
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
+  if (!gl) { pass.hidden = true; return () => {}; }
+  // Ett rör längs en sluten knut-kurva
+  const N = 420, M = 22, P = [], T = [];
+  const sub = (a, b) => a.map((x, i) => x - b[i]), dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const kryss = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const norm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
+  const kurva = t => [3.5*Math.cos(2*t+.2), 1.02*Math.cos(3*t+.7), 1.0*Math.cos(7*t)];
+  for (let i = 0; i < N; i++) { const t = i/N*2*Math.PI; P.push(kurva(t)); T.push(norm(sub(kurva(t+.002), kurva(t-.002)))); }
+  const flytta = (n, t) => norm(sub(n, t.map(x => x * dot(n, t))));
+  const ram = [flytta([0, 1, 0], T[0])];
+  for (let i = 1; i <= N; i++) ram.push(flytta(ram[i-1], T[i % N]));
+  const b0 = kryss(T[0], ram[0]), vrid = Math.atan2(dot(ram[N], b0), dot(ram[N], ram[0]));
+  const v = [], ix = [];
+  for (let i = 0; i <= N; i++) {
+    const c = P[i % N], n = ram[i], b = kryss(T[i % N], n), r = .33 + .09*Math.sin(i/N*2*Math.PI*5);
+    for (let j = 0; j <= M; j++) {
+      const a = j/M*2*Math.PI - vrid*i/N, d = [0,1,2].map(k => n[k]*Math.cos(a) + b[k]*Math.sin(a));
+      v.push(c[0]+d[0]*r, c[1]+d[1]*r, c[2]+d[2]*r, ...d, i/N, j/M);
+      if (i < N && j < M) { const q = i*(M+1)+j; ix.push(q, q+M+1, q+1, q+1, q+M+1, q+M+2); }
+    }
+  }
+  const VS = `#version 300 es
+  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 uv;
+  uniform mat3 R; uniform vec2 S; out vec3 vN; out vec3 vP; out vec2 vU;
+  void main(){ vec3 q=R*p; vN=R*n; vP=q; vU=uv; float w=(11.-q.z)/11.; gl_Position=vec4(q.xy*S,-q.z*.12*w,w); }`;
+  const FS = `#version 300 es
+  precision highp float; in vec3 vN; in vec3 vP; in vec2 vU; uniform vec3 C; uniform float W; out vec4 o;
+  float soft(vec3 r, vec3 d, float a, float b){ return smoothstep(a,b,dot(r,normalize(d))); }
+  void main(){
+    float x=gl_FragCoord.x/W; vec3 n=normalize(vN), V=normalize(vec3(0,0,11.)-vP), r=reflect(-V,n);
+    float key=max(dot(n,normalize(vec3(-.5,.8,.6))),0.), rim=pow(1.-max(dot(n,V),0.),3.), djup=smoothstep(-2.2,1.6,vP.z);
+    vec3 c;
+    if(x<C.x){
+      vec2 g=vec2(vU.x*210.,vU.y*22.), f=abs(fract(g+.5)-.5)/fwidth(g); float l=1.-smoothstep(.4,1.3,min(f.x,f.y));
+      c=mix(vec3(.13),vec3(.95),l*mix(.35,1.,djup));
+    } else if(x<C.y){
+      c=vec3(.66,.63,.6)*(.16+.24*(n.y*.5+.5)+.75*key)*mix(.45,1.,djup)+rim*.1;
+    } else if(x<C.z){ c=n*.5+.5; }
+    else {
+      float s=fract(vU.x*36.+vU.y*2.), e=fwidth(vU.x*36.+vU.y*2.), m=smoothstep(0.,e,s)-smoothstep(.5,.5+e,s);
+      vec3 bas=mix(vec3(.98,.9,.78),vec3(.93,.2,.16),m);
+      c=bas*(.1+.22*(n.y*.5+.5)+.85*key)*mix(.4,1.,djup);
+      c+=.85*soft(r,vec3(-.6,.9,.5),.9,.94)+.35*soft(r,vec3(.9,.25,.5),.9,.97)+rim*vec3(.35,.38,.75);
+    }
+    o=vec4(c,1);
+  }`;
+  const pr = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(pr, h); }
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); pass.hidden = true; return () => {}; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+  [[0,3,0],[1,3,12],[2,2,24]].forEach(([l, n, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 32, o); });
+  gl.enable(gl.DEPTH_TEST);
+  const uR = gl.getUniformLocation(pr, "R"), uS = gl.getUniformLocation(pr, "S"), uC = gl.getUniformLocation(pr, "C"), uW = gl.getUniformLocation(pr, "W");
+
+  let vald = -1, bredd = [.25, .25, .25, .25], ax = .25, ay = 0, drar = null, synlig = true, id = 0, sist = 0;
+  const knappar = ["Trådnät", "Lera", "Normaler", "Färdig"].map((namn, i) => el("button", { text: namn, title: namn, "aria-pressed": "false",
+    onclick: () => { vald = vald === i ? -1 : i; knappar.forEach((b, j) => b.setAttribute("aria-pressed", j === vald)); vak(); } }));
+  val.append(...knappar);
+  const mal = () => { const min = Math.min(.22, Math.max(.09, 78 / canvas.clientWidth)); return bredd.map((_, i) => vald < 0 ? .25 : i === vald ? 1 - 3*min : min); };
+  function bild(tid) {
+    id = 0;
+    const dt = Math.min(.05, (tid - sist) / 1000 || 0); sist = tid;
+    const m = mal(), k = lugn.matches ? 1 : 1 - Math.exp(-dt * 9); let ror = false;
+    bredd = bredd.map((b, i) => { const d = m[i] - b; if (Math.abs(d) > .0005) { ror = true; return b + d * k; } return m[i]; });
+    knappar.forEach((b, i) => b.style.width = bredd[i] * 100 + "%");
+    if (!drar && !lugn.matches) ay += dt * .22;
+    const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
+    if (!w) return;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // Gungar i sidled i stället för att snurra, så att formen alltid fyller bredden
+    const y = Math.sin(ay) * .55, cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(y), sy = Math.sin(y);
+    gl.uniformMatrix3fv(uR, false, [cy, sx*sy, -cx*sy, 0, cx, sx, sy, -sx*cy, cx*cy]);
+    const hojd = Math.min(1 / 1.85, w / h / 4.5);
+    gl.uniform2f(uS, Math.min(hojd * h / w * 1.25, 1 / 4.8), hojd);
+    gl.uniform3f(uC, bredd[0], bredd[0]+bredd[1], bredd[0]+bredd[1]+bredd[2]); gl.uniform1f(uW, w);
+    gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0);
+    if (synlig && (!lugn.matches || ror)) vak();
+  }
+  function vak() { if (!id) id = requestAnimationFrame(bild); }
+  canvas.addEventListener("pointerdown", e => { drar = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { if (!drar) return; ay += (e.clientX - drar[0]) * .006; ax = Math.max(-1, Math.min(1, ax + (e.clientY - drar[1]) * .006)); drar = [e.clientX, e.clientY]; vak(); });
+  for (const h of ["pointerup", "pointercancel"]) canvas.addEventListener(h, () => { drar = null; });
+  const io = new IntersectionObserver(p => { synlig = p[0].isIntersecting; if (synlig) vak(); }); io.observe(canvas);
+  const ro = new ResizeObserver(vak); ro.observe(canvas);
+  vak();
+  return () => { synlig = false; cancelAnimationFrame(id); id = -1; io.disconnect(); ro.disconnect(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+}
+
+addEventListener("hashchange", rita);
+rita();
+})();
+</script>
+</body>
+</html>
