@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio</title>
-<meta name="description" content="Portfolio för en 3D-grafiker: bilder, filmer, tester och färdigheter.">
+<meta name="description" content="3D artist portfolio: images, films, tests and skills.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 9v14l-12 7L4 23V9z' fill='%238f8fff'/%3E%3Cpath d='M16 16v14L4 23V9z' fill='%23e58ad0'/%3E%3Cpath d='M16 16 28 9v14l-12 7z' fill='%2374d6c4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,7 +143,7 @@ footer span { margin-right: auto; }
 <body>
 <header class="topp">
   <a class="namn" href="#/portfolio"></a>
-  <nav aria-label="Huvudmeny"></nav>
+  <nav aria-label="Main menu"></nav>
 </header>
 <main id="main" tabindex="-1"></main>
 <footer hidden></footer>
@@ -153,9 +153,9 @@ footer span { margin-right: auto; }
   <div class="info">
     <div><h2 id="verktitel"></h2><p></p></div>
     <div class="knappar">
-      <button class="knapp" data-steg="-1">Föregående</button>
-      <button class="knapp" data-steg="1">Nästa</button>
-      <button class="knapp" data-stang autofocus>Stäng</button>
+      <button class="knapp" data-steg="-1">Previous</button>
+      <button class="knapp" data-steg="1">Next</button>
+      <button class="knapp" data-stang autofocus>Close</button>
     </div>
   </div>
 </dialog>
@@ -164,7 +164,7 @@ footer span { margin-right: auto; }
   // Fångar skrivfel i innehall.js så att sidan kan berätta var felet finns
   var INNEHALLSFEL = null;
   window.addEventListener("error", function (e) {
-    if (e.filename && e.filename.indexOf("innehall.js") > -1) INNEHALLSFEL = "Rad " + e.lineno + ": " + e.message;
+    if (e.filename && e.filename.indexOf("innehall.js") > -1) INNEHALLSFEL = "Line " + e.lineno + ": " + e.message;
   });
 </script>
 <!-- ALLT DITT INNEHÅLL FINNS I DEN HÄR FILEN: -->
@@ -190,9 +190,9 @@ const lugn = matchMedia("(prefers-reduced-motion: reduce)");
 
 if (typeof INNEHALL === "undefined") {
   main.append(el("div", { class: "sida" },
-    el("h1", { text: "Innehållet kan inte läsas" }),
-    el("p", { class: "ingress", text: "Kontrollera att innehall.js ligger bredvid index.html. Ofta är det ett kommatecken eller citattecken som saknas." }),
-    INNEHALLSFEL && el("p", { class: "ingress", text: INNEHALLSFEL + " (felet kan också finnas på raden ovanför)" })));
+    el("h1", { text: "The content can't be loaded" }),
+    el("p", { class: "ingress", text: "Check that innehall.js is next to index.html. Often a comma or quotation mark is missing." }),
+    INNEHALLSFEL && el("p", { class: "ingress", text: INNEHALLSFEL + " (the mistake may also be on the line above)" })));
   return;
 }
 const I = INNEHALL;
@@ -209,9 +209,9 @@ function media(fil) {
 }
 function kort(v, oppna) {
   const m = media(v.fil), ruta = el("span", { class: "ruta" });
-  const b = el("button", { class: "verk", onclick: oppna, "aria-label": (m.typ === "film" ? "Spela filmen " : "Visa bilden ") + v.titel });
+  const b = el("button", { class: "verk", onclick: oppna, "aria-label": (m.typ === "film" ? "Play film: " : "View image: ") + v.titel });
   const form = (w, h) => { if (w && h) b.style.setProperty("--r", Math.min(2.6, Math.max(.55, w / h)).toFixed(3)); };
-  const saknas = () => ruta.replaceChildren(el("span", { class: "saknas", text: "Hittar inte " + (v.omslag || v.fil) + ". Kontrollera stavningen, även stora och små bokstäver." }));
+  const saknas = () => ruta.replaceChildren(el("span", { class: "saknas", text: "Can't find " + (v.omslag || v.fil) + ". Check the spelling, including upper and lower case." }));
   const omslag = v.omslag || (m.typ === "bild" ? v.fil : m.bild);
   if (m.inbaddad) form(16, 9);
   if (omslag) {
@@ -242,7 +242,7 @@ function visa(i) {
     : m.typ === "film" ? el("video", { src: v.fil, controls: true, autoplay: true, loop: true, playsinline: true })
     : el("img", { src: v.fil, alt: v.beskrivning || v.titel }));
   $("h2", dlg).textContent = v.titel;
-  $(".info p", dlg).textContent = [v.beskrivning, v.program && "Gjord i " + v.program + "."].filter(Boolean).join(" ");
+  $(".info p", dlg).textContent = [v.beskrivning, v.program && "Made in " + v.program + "."].filter(Boolean).join(" ");
   if (!dlg.open) dlg.showModal();
 }
 dlg.addEventListener("click", e => {
@@ -260,24 +260,24 @@ dlg.addEventListener("close", () => scen.replaceChildren());
 let stada = () => {};
 
 function sidaPortfolio() {
-  const canvas = el("canvas", { role: "img", "aria-label": "Roterande 3D-form som visas som trådnät, lera, normaler och färdig rendering" });
-  const val = el("div", { class: "passval", role: "group", "aria-label": "Visa formen som" });
+  const canvas = el("canvas", { role: "img", "aria-label": "Rotating 3D shape shown as wireframe, clay, normals and final render" });
+  const val = el("div", { class: "passval", role: "group", "aria-label": "Show the shape as" });
   const pass = el("div", { class: "pass" }, canvas, val);
   const rader = el("div", { class: "rader" });
   const harFilm = verk.some(v => media(v.fil).typ === "film"), harBild = verk.some(v => media(v.fil).typ === "bild");
-  const filter = el("div", { class: "filter", role: "group", "aria-label": "Filtrera galleriet" });
+  const filter = el("div", { class: "filter", role: "group", "aria-label": "Filter the gallery" });
   const fyll = typ => {
     const urval = verk.filter(v => !typ || media(v.fil).typ === typ);
     rader.replaceChildren(...urval.map((v, i) => kort(v, () => { lista = urval; visa(i); })));
     for (const b of filter.children) b.setAttribute("aria-pressed", b.dataset.typ === typ);
   };
-  for (const [namn, typ] of [["Allt", ""], ["Bilder", "bild"], ["Filmer", "film"]])
+  for (const [namn, typ] of [["All", ""], ["Images", "bild"], ["Films", "film"]])
     filter.append(el("button", { text: namn, "data-typ": typ, onclick: () => fyll(typ) }));
   main.append(
     el("div", { class: "intro" }, el("h1", { text: I.namn }), el("p", { text: I.presentation })),
     pass,
-    el("section", { class: "galleri", "aria-label": "Galleri" }, harFilm && harBild && filter, rader,
-      !verk.length && el("p", { class: "tomt", text: "Galleriet är tomt. Lägg en bild i mappen media och skriv in den under portfolio i innehall.js." })));
+    el("section", { class: "galleri", "aria-label": "Gallery" }, harFilm && harBild && filter, rader,
+      !verk.length && el("p", { class: "tomt", text: "The gallery is empty. Put an image in the media folder and add it under portfolio in innehall.js." })));
   fyll("");
   stada = form3d(canvas, val, pass);
 }
@@ -286,22 +286,22 @@ function sidaTester(vald) {
   const t = tester.find(t => slug(t.titel) === vald) || tester[0];
   const ram = el("iframe", { class: "testram", allow: "fullscreen; gamepad; autoplay", allowfullscreen: true, title: t ? t.titel : "Test" });
   const rubrik = el("h2", { text: t ? t.titel : "" }), text = el("p", { text: t ? t.beskrivning || "" : "" });
-  const flik = el("a", { class: "knapp", target: "_blank", rel: "noopener", text: "Öppna i ny flik" });
+  const flik = el("a", { class: "knapp", target: "_blank", rel: "noopener", text: "Open in new tab" });
   let starta = () => {};
   const yta = el("div", { hidden: !t },
     el("div", { class: "testrad" }, el("div", {}, rubrik, text),
       el("div", { class: "knappar" },
-        el("button", { class: "knapp", text: "Starta om", onclick: () => starta() }),
-        ram.requestFullscreen && el("button", { class: "knapp", text: "Helskärm", onclick: () => ram.requestFullscreen() }),
+        el("button", { class: "knapp", text: "Restart", onclick: () => starta() }),
+        ram.requestFullscreen && el("button", { class: "knapp", text: "Full screen", onclick: () => ram.requestFullscreen() }),
         flik)), ram);
   if (t) { flik.href = t.fil; starta = () => { ram.src = t.fil; }; starta(); }
   const lankar = el("ul", { class: "testlista" }, ...tester.map(x =>
-    el("li", {}, el("a", { href: "#/tester/" + slug(x.titel), text: x.titel, "aria-current": x === t && "true" }))));
+    el("li", {}, el("a", { href: "#/tests/" + slug(x.titel), text: x.titel, "aria-current": x === t && "true" }))));
   const valj = el("input", { type: "file", id: "provfil", class: "dold", accept: ".html,.htm" });
   valj.addEventListener("change", async () => {
     const f = valj.files[0]; if (!f) return;
     const kod = await f.text();
-    rubrik.textContent = f.name; text.textContent = "Körs bara i din webbläsare just nu.";
+    rubrik.textContent = f.name; text.textContent = "Running only in your browser right now.";
     flik.hidden = true; yta.hidden = false;
     ram.setAttribute("sandbox", "allow-scripts allow-pointer-lock allow-modals");
     ram.removeAttribute("src");
@@ -312,12 +312,12 @@ function sidaTester(vald) {
     }
     valj.value = "";
   });
-  main.append(el("div", { class: "sida" }, el("h1", { text: "Tester" }),
+  main.append(el("div", { class: "sida" }, el("h1", { text: "Tests" }),
     I.testerText && el("p", { class: "ingress", text: I.testerText }),
     el("div", { class: "testyta" },
-      el("div", {}, tester.length ? lankar : el("p", { class: "tomt", text: "Inga tester än. Lägg testet i mappen tester och skriv in det under tester i innehall.js." }),
-        el("div", { class: "provkor" }, valj, el("label", { for: "provfil", class: "knapp", text: "Provkör en HTML-fil" }),
-          el("p", { text: "Kör en fil från datorn utan att publicera den." }))),
+      el("div", {}, tester.length ? lankar : el("p", { class: "tomt", text: "No tests yet. Put the test in the tester folder and add it under tester in innehall.js." }),
+        el("div", { class: "provkor" }, valj, el("label", { for: "provfil", class: "knapp", text: "Try an HTML file" }),
+          el("p", { text: "Run a file from your computer without publishing it." }))),
       yta)));
 }
 
@@ -334,7 +334,7 @@ function sidaExtra(s) {
 }
 
 /* ---------- Meny och navigering ---------- */
-const sidor = [["portfolio", "Portfolio", sidaPortfolio], ["tester", "Tester", sidaTester], ["skills", "Skills", sidaSkills],
+const sidor = [["portfolio", "Portfolio", sidaPortfolio], ["tests", "Tests", sidaTester], ["skills", "Skills", sidaSkills],
   ...extra.map(s => [slug(s.titel), s.titel, () => sidaExtra(s)])];
 const nav = $(".topp nav");
 nav.append(...sidor.map(([id, namn]) => el("a", { href: "#/" + id, text: namn, "data-id": id })));
@@ -419,7 +419,7 @@ function form3d(canvas, val, pass) {
   const uR = gl.getUniformLocation(pr, "R"), uS = gl.getUniformLocation(pr, "S"), uC = gl.getUniformLocation(pr, "C"), uW = gl.getUniformLocation(pr, "W");
 
   let vald = -1, bredd = [.25, .25, .25, .25], ax = .25, ay = 0, drar = null, synlig = true, id = 0, sist = 0;
-  const knappar = ["Trådnät", "Lera", "Normaler", "Färdig"].map((namn, i) => el("button", { text: namn, title: namn, "aria-pressed": "false",
+  const knappar = ["Wireframe", "Clay", "Normals", "Final"].map((namn, i) => el("button", { text: namn, title: namn, "aria-pressed": "false",
     onclick: () => { vald = vald === i ? -1 : i; knappar.forEach((b, j) => b.setAttribute("aria-pressed", j === vald)); vak(); } }));
   val.append(...knappar);
   const mal = () => { const min = Math.min(.22, Math.max(.09, 78 / canvas.clientWidth)); return bredd.map((_, i) => vald < 0 ? .25 : i === vald ? 1 - 3*min : min); };

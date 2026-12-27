@@ -11,8 +11,8 @@
 const INNEHALL = {
 
   namn: "Marlena Lindkvist",
-  yrke: "3D-grafiker",
-  presentation: "3D-grafiker. Här är bilder och filmer som jag har skapat under min utbildning.",
+  yrke: "3D artist",
+  presentation: "3D artist. Here are images and films I have created during my studies.",
 
   // Visas längst ner på sidan. Lämna "" om du inte vill visa e-post.
   epost: "",
@@ -30,21 +30,21 @@ const INNEHALL = {
      program:      valfri, till exempel "Blender"
      omslag:       valfri stillbild för en film                  */
   portfolio: [
-    { fil: "media/exempel-1.jpg", titel: "Exempelbild 1", beskrivning: "Byt ut mot en egen bild." },
-    { fil: "media/exempel-2.jpg", titel: "Exempelbild 2", beskrivning: "Byt ut mot en egen bild." },
-    { fil: "media/exempel-film.mp4", titel: "Exempelfilm", beskrivning: "Byt ut mot en egen film." },
-    { fil: "media/exempel-3.jpg", titel: "Exempelbild 3", beskrivning: "Byt ut mot en egen bild." },
-    { fil: "media/exempel-4.jpg", titel: "Exempelbild 4", beskrivning: "Byt ut mot en egen bild." },
-    // { fil: "https://youtu.be/VIDEO-ID", titel: "Min showreel", program: "Blender" },
+    { fil: "media/exempel-1.jpg", titel: "Example image 1", beskrivning: "Replace with your own image." },
+    { fil: "media/exempel-2.jpg", titel: "Example image 2", beskrivning: "Replace with your own image." },
+    { fil: "media/exempel-film.mp4", titel: "Example film", beskrivning: "Replace with your own film." },
+    { fil: "media/exempel-3.jpg", titel: "Example image 3", beskrivning: "Replace with your own image." },
+    { fil: "media/exempel-4.jpg", titel: "Example image 4", beskrivning: "Replace with your own image." },
+    // { fil: "https://youtu.be/VIDEO-ID", titel: "My showreel", program: "Blender" },
   ],
 
 
   /* ---------- TESTER ----------
      Lägg varje test i en egen mapp i mappen tester,
      med en index.html som startar det.                          */
-  testerText: "Små program och experiment som du kan köra direkt här.",
+  testerText: "Small programs and experiments you can run right here.",
   tester: [
-    { titel: "Roterande kub", fil: "tester/roterande-kub/index.html", beskrivning: "Exempel på ett test. Ändra fart och storlek med reglagen." },
+    { titel: "Rotating cube", fil: "tester/roterande-kub/index.html", beskrivning: "An example test. Change the speed and size with the sliders." },
   ],
 
 
@@ -53,12 +53,12 @@ const INNEHALL = {
   skillsText: "",
   skills: [
     { grupp: "3D", lista: [
-      { namn: "Modellering", text: "Exempeltext: beskriv vad du brukar modellera." },
-      { namn: "Texturering", text: "Exempeltext: beskriv hur du arbetar med material." },
-      { namn: "Ljussättning och rendering" },
+      { namn: "Modelling", text: "Example text: describe what you usually model." },
+      { namn: "Texturing", text: "Example text: describe how you work with materials." },
+      { namn: "Lighting and rendering" },
       { namn: "Animation" },
     ]},
-    { grupp: "Program", lista: [
+    { grupp: "Software", lista: [
       { namn: "Blender" },
     ]},
   ],
@@ -68,9 +68,9 @@ const INNEHALL = {
      Varje sida du lägger till här får en egen länk i menyn.
      Ta bort // framför raderna för att prova.                   */
   sidor: [
-    // { titel: "Om mig", html: `
-    //   <p>Skriv om dig själv här.</p>
-    //   <img src="media/portratt.jpg" alt="Porträtt">
+    // { titel: "About me", html: `
+    //   <p>Write about yourself here.</p>
+    //   <img src="media/portratt.jpg" alt="Portrait">
     // ` },
   ],
 
