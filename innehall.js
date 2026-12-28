@@ -45,7 +45,7 @@ const INNEHALL = {
      med en index.html som startar det.                          */
   testerText: "Small programs and experiments you can run right here.",
   tester: [
-    { titel: "Rotating cube", fil: "tester/roterande-kub/index.html", beskrivning: "An example test. Change the speed and size with the sliders." },
+    { titel: "Rotating cube", fil: "tester/roterande-kub/index.html", beskrivning: "Change the speed and size with the sliders." },
   ],
 
 
@@ -56,11 +56,11 @@ const INNEHALL = {
   skillsText: "",
   skills: [
     { grupp: "3D", lista: [
-      { namn: "Modelling", text: "Example text: describe what you usually model.", bilder: [
+      { namn: "Modelling", bilder: [
         { fil: "media/robot-dog-model-2.jpg", titel: "Robot dog, finished model" },
         { fil: "media/robot-dog-wireframe-2.jpg", titel: "Robot dog, wireframe" },
       ] },
-      { namn: "Texturing", text: "Example text: describe how you work with materials." },
+      { namn: "Texturing" },
       { namn: "Lighting and rendering" },
       { namn: "Animation" },
       { namn: "3D scanning" },
