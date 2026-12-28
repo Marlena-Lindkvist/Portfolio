@@ -116,9 +116,9 @@ dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .bildspel { max-width: 860px; margin-top: 1rem; }
 .band { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--djup); }
 .band::-webkit-scrollbar { display: none; }
-.band button { flex: 0 0 100%; padding: 0; scroll-snap-align: start; }
+.band button { position: relative; flex: 0 0 100%; padding: 0; scroll-snap-align: start; }
 .band button:focus-visible { outline-offset: -3px; }
-.band img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.band img, .band video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
 .bildrad { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-top: .75rem; }
 .grupp li .bildrad p { margin: 0; }
 
@@ -315,9 +315,14 @@ function sidaTester(vald) {
 
 function bildspel(bilder, namn) {
   let i = 0;
-  const poster = bilder.map(b => ({ fil: b.fil, titel: b.titel || namn, beskrivning: b.beskrivning }));
+  const poster = bilder.map(b => ({ ...b, titel: b.titel || namn }));
   const band = el("div", { class: "band" }, ...poster.map((b, n) =>
-    el("button", { "aria-label": "View image: " + b.titel, onclick: () => { lista = poster; visa(n); } }, el("img", { src: b.fil, alt: b.titel }))));
+{
+    const m = media(b.fil), film = m.typ === "film", omslag = b.omslag || (film ? m.bild : b.fil);
+    return el("button", { "aria-label": (film ? "Play film: " : "View image: ") + b.titel, onclick: () => { lista = poster; visa(n); } },
+      omslag ? el("img", { src: omslag, alt: "" }) : !m.inbaddad && el("video", { src: b.fil + "#t=0.1", preload: "metadata", playsinline: true }),
+      film && el("span", { class: "spela" }));
+  }));
   const text = el("p", { "aria-live": "polite" });
   const markera = () => { text.textContent = poster[i].titel + " (" + (i + 1) + " of " + poster.length + ")"; };
   const ga = steg => { i = (i + steg + poster.length) % poster.length; markera(); band.scrollTo({ left: i * band.clientWidth, behavior: lugn.matches ? "auto" : "smooth" }); };
