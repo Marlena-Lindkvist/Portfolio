@@ -57,6 +57,7 @@ const INNEHALL = {
     ]},
     { grupp: "Software", lista: [
       { namn: "Blender" },
+      { namn: "Photoshop" },
     ]},
   ],
 
