@@ -62,6 +62,7 @@ const INNEHALL = {
       { namn: "Substance 3D Designer" },
       { namn: "Substance 3D Stager" },
       { namn: "After Effects" },
+      { namn: "Autodesk Fusion" },
     ]},
   ],
 
