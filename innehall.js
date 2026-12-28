@@ -54,6 +54,7 @@ const INNEHALL = {
       { namn: "Texturing", text: "Example text: describe how you work with materials." },
       { namn: "Lighting and rendering" },
       { namn: "Animation" },
+      { namn: "3D scanning" },
     ]},
     { grupp: "Software", lista: [
       { namn: "Photoshop" },
