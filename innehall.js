@@ -32,6 +32,7 @@ const INNEHALL = {
      program:      valfri, till exempel "Blender"
      omslag:       valfri stillbild för en film                  */
   portfolio: [
+    { fil: "media/robot-dog-turntable.mp4", omslag: "media/robot-dog-turntable.jpg", titel: "Robot dog", beskrivning: "Turntable of a playful robot dog, ready to pounce on its red ball.", program: "Blender" },
     { fil: "media/hawaii-turntable.mp4", omslag: "media/hawaii-turntable.jpg", titel: "Diorama - Tropical island", beskrivning: "Turntable of a tropical island diorama inside a box frame, with palm trees, colourful birds, a crab and starfish in warm evening light.", program: "Blender" },
     // { fil: "media/min-bild.jpg", titel: "My image", beskrivning: "Short description.", program: "Blender" },
     // { fil: "https://youtu.be/VIDEO-ID", titel: "My showreel", program: "Blender" },
