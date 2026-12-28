@@ -53,6 +53,8 @@ h1, h2, h3 { line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
 /* Startsidans topp */
 .intro { padding: clamp(1rem, 3vh, 2.25rem) var(--kant) 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem 4rem; align-items: end; justify-content: space-between; }
 .intro h1 { font-size: clamp(2.75rem, 8.5vw, 7rem); font-weight: 700; line-height: .95; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.intro h1 a { text-decoration: underline var(--accent) .035em; text-underline-offset: .14em; }
+.intro h1 a:hover { color: var(--accent); }
 .intro p { max-width: 34ch; color: var(--dov); font-size: 1.125rem; padding-bottom: .4rem; }
 .pass { background: var(--djup); }
 .pass canvas { display: block; width: 100%; height: clamp(210px, 40vh, 440px); cursor: grab; touch-action: pan-y; }
@@ -274,7 +276,7 @@ function sidaPortfolio() {
   for (const [namn, typ] of [["All", ""], ["Images", "bild"], ["Films", "film"]])
     filter.append(el("button", { text: namn, "data-typ": typ, onclick: () => fyll(typ) }));
   main.append(
-    el("div", { class: "intro" }, el("h1", { text: I.rubrik || I.namn }), el("p", { text: I.presentation })),
+    el("div", { class: "intro" }, el("h1", {}, I.rubrikLank ? el("a", { href: I.rubrikLank, target: "_blank", rel: "noopener", text: I.rubrik || I.namn }) : I.rubrik || I.namn), el("p", { text: I.presentation })),
     pass,
     el("section", { class: "galleri", "aria-label": "Gallery" }, harFilm && harBild && filter, rader,
       !verk.length && el("p", { class: "tomt", text: "The gallery is empty. Put an image in the media folder and add it under portfolio in innehall.js." })));

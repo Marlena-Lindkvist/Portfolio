@@ -12,6 +12,7 @@ const INNEHALL = {
 
   namn: "Marlena Lindkvist",      // visas i menyn och webbläsarens flik
   rubrik: "@marender77",          // den stora texten på startsidan
+  rubrikLank: "https://www.instagram.com/marender77/",   // dit den stora texten leder, "" = ingen länk
   yrke: "3D artist",
   presentation: "3D artist. Here are images and films I have created during my studies.",
 
