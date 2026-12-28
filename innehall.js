@@ -56,8 +56,12 @@ const INNEHALL = {
       { namn: "Animation" },
     ]},
     { grupp: "Software", lista: [
-      { namn: "Blender" },
       { namn: "Photoshop" },
+      { namn: "Blender" },
+      { namn: "Substance 3D Painter" },
+      { namn: "Substance 3D Designer" },
+      { namn: "Substance 3D Stager" },
+      { namn: "After Effects" },
     ]},
   ],
 
