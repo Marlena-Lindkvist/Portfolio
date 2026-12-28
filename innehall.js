@@ -56,7 +56,7 @@ const INNEHALL = {
   skillsText: "",
   skills: [
     { grupp: "3D", lista: [
-      { namn: "Modelling", bilder: [
+      { namn: "Modelling", text: "I am often drawn to modelling things with organic shapes.", bilder: [
         { fil: "media/robot-dog-model-2.jpg", titel: "Robot dog, finished model" },
         { fil: "media/robot-dog-wireframe-2.jpg", titel: "Robot dog, wireframe" },
       ] },
