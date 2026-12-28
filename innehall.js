@@ -10,7 +10,8 @@
 
 const INNEHALL = {
 
-  namn: "Marlena Lindkvist",
+  namn: "Marlena Lindkvist",      // visas i menyn och webbläsarens flik
+  rubrik: "@marender77",          // den stora texten på startsidan
   yrke: "3D artist",
   presentation: "3D artist. Here are images and films I have created during my studies.",
 

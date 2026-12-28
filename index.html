@@ -274,7 +274,7 @@ function sidaPortfolio() {
   for (const [namn, typ] of [["All", ""], ["Images", "bild"], ["Films", "film"]])
     filter.append(el("button", { text: namn, "data-typ": typ, onclick: () => fyll(typ) }));
   main.append(
-    el("div", { class: "intro" }, el("h1", { text: I.namn }), el("p", { text: I.presentation })),
+    el("div", { class: "intro" }, el("h1", { text: I.rubrik || I.namn }), el("p", { text: I.presentation })),
     pass,
     el("section", { class: "galleri", "aria-label": "Gallery" }, harFilm && harBild && filter, rader,
       !verk.length && el("p", { class: "tomt", text: "The gallery is empty. Put an image in the media folder and add it under portfolio in innehall.js." })));
