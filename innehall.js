@@ -50,11 +50,16 @@ const INNEHALL = {
 
 
   /* ---------- SKILLS ----------
-     Exempel! Behåll bara det du faktiskt kan.                   */
+     Exempel! Behåll bara det du faktiskt kan.
+     bilder:  valfritt bildspel under en färdighet. Lägg bilderna
+              i mappen media, de visas i samma ordning som här.   */
   skillsText: "",
   skills: [
     { grupp: "3D", lista: [
-      { namn: "Modelling", text: "Example text: describe what you usually model." },
+      { namn: "Modelling", text: "Example text: describe what you usually model.", bilder: [
+        { fil: "media/robot-dog-model.jpg", titel: "Robot dog, finished model" },
+        { fil: "media/robot-dog-wireframe.jpg", titel: "Robot dog, wireframe" },
+      ] },
       { namn: "Texturing", text: "Example text: describe how you work with materials." },
       { namn: "Lighting and rendering" },
       { namn: "Animation" },

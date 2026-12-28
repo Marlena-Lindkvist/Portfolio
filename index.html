@@ -113,6 +113,15 @@ dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .grupp h3 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-weight: 600; }
 .grupp li p { color: var(--dov); max-width: 60ch; margin-top: .25rem; }
 
+.bildspel { max-width: 860px; margin-top: 1rem; }
+.band { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--djup); }
+.band::-webkit-scrollbar { display: none; }
+.band button { flex: 0 0 100%; padding: 0; scroll-snap-align: start; }
+.band button:focus-visible { outline-offset: -3px; }
+.band img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+.bildrad { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-top: .75rem; }
+.grupp li .bildrad p { margin: 0; }
+
 .fritext { max-width: 68ch; margin-top: 1.5rem; }
 .fritext > * + * { margin-top: 1rem; }
 .fritext img, .fritext video { max-width: 100%; height: auto; }
@@ -304,11 +313,26 @@ function sidaTester(vald) {
       yta)));
 }
 
+function bildspel(bilder, namn) {
+  let i = 0;
+  const poster = bilder.map(b => ({ fil: b.fil, titel: b.titel || namn, beskrivning: b.beskrivning }));
+  const band = el("div", { class: "band" }, ...poster.map((b, n) =>
+    el("button", { "aria-label": "View image: " + b.titel, onclick: () => { lista = poster; visa(n); } }, el("img", { src: b.fil, alt: b.titel }))));
+  const text = el("p", { "aria-live": "polite" });
+  const markera = () => { text.textContent = poster[i].titel + " (" + (i + 1) + " of " + poster.length + ")"; };
+  const ga = steg => { i = (i + steg + poster.length) % poster.length; markera(); band.scrollTo({ left: i * band.clientWidth, behavior: lugn.matches ? "auto" : "smooth" }); };
+  band.addEventListener("scrollend", () => { i = Math.round(band.scrollLeft / band.clientWidth); markera(); });
+  markera();
+  return el("div", { class: "bildspel", role: "group", "aria-label": "Slideshow: " + namn }, band,
+    el("div", { class: "bildrad" }, text, poster.length > 1 && el("div", { class: "knappar" },
+      el("button", { class: "knapp", text: "Previous", onclick: () => ga(-1) }), el("button", { class: "knapp", text: "Next", onclick: () => ga(1) }))));
+}
+
 function sidaSkills() {
   main.append(el("div", { class: "sida" }, el("h1", { text: "Skills" }),
     I.skillsText && el("p", { class: "ingress", text: I.skillsText }),
     el("div", { class: "grupper" }, ...skills.map(g => el("section", { class: "grupp" }, el("h2", { text: g.grupp }),
-      el("ul", {}, ...g.lista.map(s => el("li", {}, el("h3", { text: s.namn }), s.text && el("p", { text: s.text })))))))));
+      el("ul", {}, ...g.lista.map(s => el("li", {}, el("h3", { text: s.namn }), s.text && el("p", { text: s.text }), s.bilder && s.bilder.length && bildspel(s.bilder, s.namn)))))))));
 }
 
 function sidaExtra(s) {
