@@ -68,7 +68,7 @@ const INNEHALL = {
       { namn: "Substance 3D Stager" },
       { namn: "After Effects" },
       { namn: "Autodesk Fusion" },
-      { namn: "AI" },
+      { namn: "AI", text: "I use AI as a tool for learning new things, and for making quick images and animations when needed." },
     ]},
   ],
 
