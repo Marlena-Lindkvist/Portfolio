@@ -68,7 +68,7 @@ const INNEHALL = {
       { namn: "Substance 3D Stager" },
       { namn: "After Effects" },
       { namn: "Autodesk Fusion" },
-      { namn: "AI", text: "I use Claude, ChatGPT and Gemini as tools for learning new things, and for making quick images and animations when needed." },
+      { namn: "AI", text: "I use Claude, ChatGPT and Gemini as tools for learning new things, and for making quick images and animations when needed. I also built this website with the help of Claude." },
     ]},
   ],
 
