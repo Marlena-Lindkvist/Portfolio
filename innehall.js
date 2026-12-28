@@ -33,7 +33,6 @@ const INNEHALL = {
      omslag:       valfri stillbild för en film                  */
   portfolio: [
     { fil: "media/robot-dog-playtime.mp4", omslag: "media/robot-dog-playtime.jpg", titel: "Robot dog - Playtime", beskrivning: "Short animation of a robot dog that spots a bouncing red ball, sneaks up on it and nudges it away with its nose, tail wagging.", program: "Blender (Eevee)" },
-    { fil: "media/robot-dog-turntable.mp4", omslag: "media/robot-dog-turntable.jpg", titel: "Robot dog", beskrivning: "Turntable of a playful robot dog, ready to pounce on its red ball.", program: "Blender" },
     // { fil: "media/min-bild.jpg", titel: "My image", beskrivning: "Short description.", program: "Blender" },
     // { fil: "https://youtu.be/VIDEO-ID", titel: "My showreel", program: "Blender" },
   ],
@@ -58,6 +57,7 @@ const INNEHALL = {
       { namn: "Modelling", text: "I am often drawn to modelling things with organic shapes.", bilder: [
         { fil: "media/robot-dog-model-2.jpg", titel: "Robot dog, finished model" },
         { fil: "media/robot-dog-wireframe-2.jpg", titel: "Robot dog, wireframe" },
+        { fil: "media/robot-dog-turntable.mp4", omslag: "media/robot-dog-turntable.jpg", titel: "Robot dog, turntable", beskrivning: "Turntable of a playful robot dog, ready to pounce on its red ball.", program: "Blender" },
         { fil: "media/hawaii-turntable.mp4", omslag: "media/hawaii-turntable.jpg", titel: "Diorama - Tropical island", beskrivning: "Turntable of a tropical island diorama inside a box frame, with palm trees, colourful birds, a crab and starfish in warm evening light.", program: "Blender" },
       ] },
       { namn: "Texturing" },
