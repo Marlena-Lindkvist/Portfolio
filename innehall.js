@@ -32,7 +32,7 @@ const INNEHALL = {
      program:      valfri, till exempel "Blender"
      omslag:       valfri stillbild för en film                  */
   portfolio: [
-    { fil: "media/robot-dog-animation.mp4", omslag: "media/robot-dog-animation.jpg", titel: "Robot dog - Playtime", beskrivning: "Short animation of a robot dog wagging its tail as a red ball bounces in and rolls to a stop in front of it.", program: "Blender (Eevee)" },
+    { fil: "media/robot-dog-playtime.mp4", omslag: "media/robot-dog-playtime.jpg", titel: "Robot dog - Playtime", beskrivning: "Short animation of a robot dog that spots a bouncing red ball, sneaks up on it and nudges it away with its nose, tail wagging.", program: "Blender (Eevee)" },
     { fil: "media/robot-dog-turntable.mp4", omslag: "media/robot-dog-turntable.jpg", titel: "Robot dog", beskrivning: "Turntable of a playful robot dog, ready to pounce on its red ball.", program: "Blender" },
     { fil: "media/hawaii-turntable.mp4", omslag: "media/hawaii-turntable.jpg", titel: "Diorama - Tropical island", beskrivning: "Turntable of a tropical island diorama inside a box frame, with palm trees, colourful birds, a crab and starfish in warm evening light.", program: "Blender" },
     // { fil: "media/min-bild.jpg", titel: "My image", beskrivning: "Short description.", program: "Blender" },
