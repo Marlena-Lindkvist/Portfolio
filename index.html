@@ -31,9 +31,9 @@ body {
 /* Bakgrunden med valven: en bred bild för datorn och en hög för mobilen */
 body::before {
   content: ""; position: fixed; inset: 3.25rem 0 0; z-index: -1; pointer-events: none;
-  background: var(--bakgrund) url("media/valv-bred.webp") center top / cover no-repeat;
+  background: var(--bakgrund) url("media/flikvalv-bred.webp") center top / cover no-repeat;
 }
-@media (max-aspect-ratio: 1/1) { body::before { background-image: url("media/valv-hog.webp"); background-position: center; } }
+@media (max-aspect-ratio: 1/1) { body::before { background-image: url("media/flikvalv-hog.webp"); background-position: center; } }
 main { flex: 1; }
 main:focus { outline: none; }
 a { color: inherit; }
