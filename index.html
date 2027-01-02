@@ -166,7 +166,10 @@ footer span { margin-right: auto; }
   });
 </script>
 <!-- ALLT DITT INNEHÅLL FINNS I DEN HÄR FILEN: -->
-<script src="innehall.js"></script>
+<script>
+  // Hämtar alltid den senaste versionen, så att ändringar syns direkt
+  document.write('<script src="innehall.js?' + Date.now() + '"><\/script>');
+</script>
 
 <script>
 (() => {
